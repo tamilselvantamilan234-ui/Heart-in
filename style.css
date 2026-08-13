@@ -1,0 +1,148 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+.container{
+    position:relative;
+    width:600px;
+    height:300px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+.ecg{
+    width:100%;
+    height:180px;
+    position:absolute;
+    top:10px;
+}
+.ecg path{
+    fill:none;
+    stroke:#00ff66;
+    stroke-width:5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+
+    stroke-dasharray:1000;
+    stroke-dashoffset:1000;
+
+    filter:drop-shadow(0 0 10px #00ff66);
+
+    animation:ecg 3s linear infinite;
+}
+@keyframes ecg{
+    from{
+        stroke-dashoffset:1000;
+    }
+
+    to{
+        stroke-dashoffset:0;
+    }
+}
+.heart{
+    width:80px;
+    height:80px;
+    background:#ff0033;
+
+    position:relative;
+
+    transform:rotate(-45deg);
+
+    margin-top:20px;
+
+    animation:beat .8s infinite;
+
+    box-shadow:
+    0 0 20px #ff0033,
+    0 0 40px #ff0033,
+    0 0 60px #ff0033;
+}
+.heart::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:80px;
+    height:80px;
+
+    background:#ff0033;
+
+    border-radius:50%;
+
+    top:-40px;
+    left:0;
+}
+.heart::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:80px;
+    height:80px;
+
+    background:#ff0033;
+
+    border-radius:50%;
+
+    top:0;
+    left:40px;
+}
+@keyframes beat{
+
+    0%{
+        transform:rotate(-45deg) scale(1);
+    }
+    25%{
+        transform:rotate(-45deg) scale(1.15);
+    }
+    50%{
+        transform:rotate(-45deg) scale(1);
+    }
+    75%{
+        transform:rotate(-45deg) scale(1.18);
+    }
+    100%{
+        transform:rotate(-45deg) scale(1);
+    }
+}
+h1{
+
+    margin-top:120px;
+
+    color:#00ff66;
+
+    font-size:30px;
+
+    letter-spacing:8px;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 20px #00ff66;
+
+    animation:textBlink 1s infinite;
+
+}
+@keyframes textBlink{
+
+    0%,100%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:.2;
+    }
+
+}
